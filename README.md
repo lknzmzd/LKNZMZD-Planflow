@@ -6,7 +6,7 @@ Local-first personal calendar and task planner. Release v0.2.0: weekly planner, 
 Connect this repository to Cloudflare Pages, production branch `main`, framework preset None, build command `npm run build`, output directory `dist`. Add `planflow.lknzmzd.com` as a custom domain.
 
 ## Privacy and limitations
-Data stays in this browser's local storage. Export backups regularly. Reminders are in-app only; no background delivery or cross-device synchronization. Shared identity and integrations are future work.
+Data stays in this browser's local storage unless you set up and turn on sync (v0.5.0). Export backups regularly. Reminders are in-app only; no background delivery or cross-device synchronization. Shared identity and integrations are future work.
 
 ## Development
 Run `npm test` and `npm run build` with Node.js 22 or newer.
@@ -25,3 +25,12 @@ Quick add from one line of English text, "Plan my day" to place untimed tasks in
 
 ## v0.4.3
 Fixes installs stuck on an old version. A new release now activates without waiting for a click, and pages load from the network when online, with the cache as the offline fallback.
+
+## v0.5.0: sync between devices
+Optional. Sign-in is handled by Cloudflare Access, data is kept in one D1 row per email address. The newest change to each activity wins, based on device clocks. Without the setup below the app works as before and Sync reports that it is not set up.
+
+1. D1: create a database named `planflow` (the app creates its table).
+2. Zero Trust > Access controls > Applications: add a self-hosted application for `planflow.lknzmzd.com` with path `api`, with an Allow policy for your email only. Copy its Application Audience (AUD) tag.
+3. Pages project > Settings > Bindings: add a D1 binding named `DB`.
+4. Pages project > Settings > Variables and Secrets: add `TEAM_DOMAIN` (`https://<team>.cloudflareaccess.com`) and `POLICY_AUD`.
+5. Merge this release, or redeploy, so the settings take effect.

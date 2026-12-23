@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {stamp,toRecords,fromRecords,merge} from '../public/sync.js';import {complete} from '../public/core.js';import {handleSync} from '../server/sync.js';
+const item=(id,title=id)=>({id,title,date:'2026-12-23',type:'task',repeat:'none',priority:'normal',done:false});
+test('delete beats an untouched copy, later edit beats delete',()=>{const a=item('a'),phone=toRecords([a],{});const meta=stamp({}, [a],[],1000);assert.equal(fromRecords(merge(phone,toRecords([],meta))).items.length,0);const edited=toRecords([item('a','new')],stamp({},[a],[item('a','new')],2000));assert.equal(fromRecords(merge(toRecords([],meta),edited)).items[0].title,'new')});
+test('unreadable local data creates no deletions',()=>assert.deepEqual(stamp({},[],[item('a')],5),{a:{t:5}}));
+test('same recurring task completed twice gives one next occurrence',()=>{const x={...item('r'),repeat:'daily'};assert.equal(complete([x],'r')[1].id,complete([x],'r')[1].id)});
+
+const team='https://t.cloudflareaccess.com',enc=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
+const pair=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+const jwk={...await crypto.subtle.exportKey('jwk',pair.publicKey),kid:'k'};
+const certs=async()=>new Response(JSON.stringify({keys:[jwk]}));
+async function token(claims){const body=enc({alg:'RS256',kid:'k'})+'.'+enc({iss:team,aud:['aud'],exp:Date.now()/1000+60,email:'me@example.com',...claims});return body+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pair.privateKey,Buffer.from(body))).toString('base64url')}
+function db(){const rows=new Map();return {prepare(sql){let args=[];const q={bind(...a){args=a;return q},async first(){return {...rows.get(args[0])}},async run(){if(sql.startsWith('INSERT')&&!rows.has(args[0]))rows.set(args[0],{rev:0,data:'{}'});if(sql.startsWith('UPDATE')){const r=rows.get(args[1]);if(r.rev!==args[2])return {meta:{changes:0}};rows.set(args[1],{rev:r.rev+1,data:args[0]})}return {meta:{changes:1}}}};return q}}}
+const env={DB:db(),TEAM_DOMAIN:team,POLICY_AUD:'aud'};
+const call=async(records,{claims={},jwt,origin='https://p.example'}={})=>{const res=await handleSync(new Request('https://p.example/api/sync',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,'Cf-Access-Jwt-Assertion':jwt??await token(claims)},body:JSON.stringify({records})}),env,certs);return [res.status,await res.json()]};
+test('server rejects bad tokens, origins and data',async()=>{assert.equal((await call({},{jwt:''}))[0],401);assert.equal((await call({},{claims:{aud:['other']}}))[0],401);assert.equal((await call({},{claims:{exp:1}}))[0],401);const good=await token({}),[h,,s]=good.split('.');assert.equal((await call({},{jwt:h+'.'+enc({iss:team,aud:['aud'],exp:9e9,email:'x@example.com'})+'.'+s}))[0],401);assert.equal((await call({},{origin:'https://evil.example'}))[0],403);assert.equal((await call({a:{t:5,item:{id:'a'}}}))[0],400);assert.equal((await handleSync(new Request('https://p.example/api/sync',{method:'POST'}),{},certs)).status,503)});
+test('two devices converge and users are separate',async()=>{await call({a:{t:5,item:item('a')}});const [,b]=await call({b:{t:6,item:item('b')}});assert.deepEqual(Object.keys(b.records).sort(),['a','b']);const [,other]=await call({},{claims:{email:'else@example.com'}});assert.deepEqual(other.records,{})});
