@@ -19,3 +19,6 @@ Installable Progressive Web App with offline use, a fix for the calendar import 
 
 ## v0.4.1
 Per-activity reminders, shown in the app and as system notifications while Planflow is open (no background push). Calendar export includes them as alarms. Monthly and yearly series now return to their original day after a shorter month. Importing events with alarms no longer overwrites their notes or duration.
+
+## v0.4.2
+Quick add from one line of English text, "Plan my day" to place untimed tasks into free slots between 09:00 and 18:00, and one-step undo for quick add, complete, delete, drag and planning. Delete no longer asks for confirmation.
