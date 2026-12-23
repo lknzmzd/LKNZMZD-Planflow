@@ -10,3 +10,6 @@ Data stays in this browser's local storage. Export backups regularly. Reminders 
 
 ## Development
 Run `npm test` and `npm run build` with Node.js 22 or newer.
+
+## v0.3.0
+Weekday, biweekly and yearly recurrence with optional end date. Calendar interchange supports single-day floating local-time and all-day events; UTC, timezone-specific, recurring ICS and multi-day events are skipped on import. Export includes pending materialized activities only, not recurrence rules. Import merges rather than replaces and detects matching UID or title/date/time.
