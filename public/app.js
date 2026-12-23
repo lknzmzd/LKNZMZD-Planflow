@@ -1,10 +1,12 @@
 import {exportCalendar,importCalendar,mergeCalendar} from './ics.js';
 import {weekDays,duration,conflicts,minutes} from './week.js';
 import {dayKey,valid,complete} from './core.js';
-const $=id=>document.getElementById(id), key='planflow.v1';let items=[],view='today',selected=dayKey(),month=new Date(),editing=null,loadFailed=false;
+import {KEY,loadItems,storeItems} from './storage.js';
+const $=id=>document.getElementById(id);let items=[],view='today',selected=dayKey(),month=new Date(),editing=null,loadFailed=false;
 function status(s){$('status').textContent=s}
-try{const raw=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(raw)||!raw.every(valid))throw Error();items=raw}catch{loadFailed=true;status('Stored data could not be read. Import a valid backup to recover.')}
-function save(next,recover=false){if(loadFailed&&!recover){status('Recover stored data before editing.');return false}try{localStorage.setItem(key,JSON.stringify(next));items=next;loadFailed=false;status('');render();return true}catch{status('Storage unavailable. Changes were not saved.');return false}}
+function read(){let loaded;try{loaded=loadItems(localStorage)}catch{loaded={items:[],failed:true,snapshot:null}}items=loaded.items;loadFailed=loaded.failed;$('restore').hidden=!(loadFailed&&loaded.snapshot);$('restore').onclick=()=>{if(confirm('Restore '+loaded.snapshot.length+' activities from the last saved copy? The most recent change may be missing.'))save(loaded.snapshot,true)};status(loadFailed?'Stored data could not be read. Restore the last saved copy or import a backup.':'')}
+read();
+function save(next,recover=false){if(loadFailed&&!recover){status('Recover stored data before editing.');return false}try{storeItems(localStorage,next);items=next;loadFailed=false;$('restore').hidden=true;status('');render();return true}catch{status('Storage unavailable. Changes were not saved.');return false}}
 function el(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
 function btn(txt,fn){const n=el('button',txt);n.onclick=fn;return n}
 function render(){renderWeek();const today=dayKey();$('heading').textContent=view==='day'?selected:({today:'Today',all:'All activities',upcoming:'Upcoming',overdue:'Overdue',week:'Weekly planner'})[view];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('stats').replaceChildren();for(const [label,num] of [['Today',items.filter(x=>x.date===today&&!x.done).length],['Overdue',items.filter(x=>x.date<today&&!x.done).length],['Completed',items.filter(x=>x.done).length]]){const n=el('div',label,'metric');n.append(el('strong',num));$('stats').append(n)}
@@ -17,3 +19,8 @@ function renderWeek(){const panel=$('week-panel');panel.hidden=view!=='week';if(
 for(const [id,delta] of [['week-prev',-7],['week-next',7]])$(id).onclick=()=>{const d=new Date(selected+'T12:00:00');d.setDate(d.getDate()+delta);selected=dayKey(d);render()};$('week-today').onclick=()=>{selected=dayKey();render()};
 
 $('ics-export').onclick=()=>{const u=URL.createObjectURL(new Blob([exportCalendar(items)],{type:'text/calendar'}));const a=el('a','');a.href=u;a.download='planflow.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('ics-import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5000000)throw Error();const result=importCalendar(await file.text());const merged=mergeCalendar(items,result.items);const added=merged.length-items.length;if(confirm('Import '+added+' new events? '+result.skipped+' unsupported events skipped.')){if(save(merged))status('Imported '+added+' events; '+(result.items.length-added)+' duplicates and '+result.skipped+' unsupported events skipped.')}}catch{status('Calendar import failed.')}finally{e.target.value=''}};
+
+// Keep a second window (tab + installed app) from overwriting newer data.
+window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){read();render()}});
+// An installed app can stay open past midnight.
+let openDay=dayKey();document.addEventListener('visibilitychange',()=>{const now=dayKey();if(document.visibilityState==='visible'&&now!==openDay){if(selected===openDay)selected=now;openDay=now;render()}});
