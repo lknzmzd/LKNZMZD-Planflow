@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {complete} from '../public/core.js';import {dueReminders,reminderKey,fireAt} from '../public/reminders.js';import {exportCalendar,importCalendar} from '../public/ics.js';
+const base={id:'a',title:'Rent',date:'2026-01-31',time:'',type:'task',repeat:'monthly',priority:'normal',done:false};
+test('month-end series does not drift',()=>{let items=[base];const dates=[];for(let i=0;i<3;i++){items=complete(items,items.at(-1).id);dates.push(items.at(-1).date)}assert.deepEqual(dates,['2026-02-28','2026-03-31','2026-04-30'])});
+test('leap day returns in the next leap year',()=>{let items=[{...base,date:'2024-02-29',repeat:'yearly'}];for(let i=0;i<4;i++)items=complete(items,items.at(-1).id);assert.equal(items.at(-1).date,'2028-02-29')});
+test('reminder is due once, and not when stale or done',()=>{const x={...base,time:'10:00',remind:'30'},t=fireAt(x);assert.equal(dueReminders([x],t-1,[]).length,0);assert.equal(dueReminders([x],t,[]).length,1);assert.equal(dueReminders([x],t,[reminderKey(x)]).length,0);assert.equal(dueReminders([x],t+43200000,[]).length,0);assert.equal(dueReminders([{...x,done:true}],t,[]).length,0);assert.equal(dueReminders([{...x,remind:''}],t,[]).length,0)});
+test('alarms round trip without replacing notes',()=>{for(const [time,remind] of [['10:00','30'],['','0'],['','1440']]){const [r]=importCalendar(exportCalendar([{...base,time,remind,notes:'Pay landlord',duration:45}])).items;assert.equal(r.remind,remind);assert.equal(r.notes,'Pay landlord')}});
