@@ -11,11 +11,11 @@ $('install').onclick=async()=>{if(!prompt)return;const p=prompt;prompt=null;$('i
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 if(ios&&!navigator.standalone)$('ios-hint').hidden=false;
 
-if('serviceWorker' in navigator){let updating=false;
-navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating)location.reload()});
+if('serviceWorker' in navigator){
+// The first install also changes the controller; only a replacement is an update.
+let controlled=!!navigator.serviceWorker.controller;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled)$('update').hidden=false;controlled=true});
+$('update-now').onclick=()=>location.reload();
 navigator.serviceWorker.register('sw.js').then(reg=>{
-const offer=worker=>{$('update').hidden=false;$('update-now').onclick=()=>{updating=true;worker.postMessage('skip-waiting')}};
-if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
-reg.addEventListener('updatefound',()=>{const w=reg.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
 }).catch(()=>{$('connection').textContent='Offline mode unavailable'})}

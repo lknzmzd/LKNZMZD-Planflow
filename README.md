@@ -22,3 +22,6 @@ Per-activity reminders, shown in the app and as system notifications while Planf
 
 ## v0.4.2
 Quick add from one line of English text, "Plan my day" to place untimed tasks into free slots between 09:00 and 18:00, and one-step undo for quick add, complete, delete, drag and planning. Delete no longer asks for confirmation.
+
+## v0.4.3
+Fixes installs stuck on an old version. A new release now activates without waiting for a click, and pages load from the network when online, with the cache as the offline fallback.
