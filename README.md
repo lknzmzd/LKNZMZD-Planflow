@@ -1,6 +1,6 @@
 # LKNZMZD Planflow
 
-Local-first personal calendar and task planner. Initial release v0.1.0.
+Local-first personal calendar and task planner. Release v0.2.0: weekly planner, duration-based time blocks, daily planned minutes, overlap warnings and drag-to-day rescheduling. Untimed activities remain visible in their day. Existing backups remain compatible; missing duration defaults to 30 minutes.
 
 ## Deployment
 Connect this repository to Cloudflare Pages, production branch `main`, framework preset None, build command `npm run build`, output directory `dist`. Add `planflow.lknzmzd.com` as a custom domain.
