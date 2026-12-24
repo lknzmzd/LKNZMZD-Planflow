@@ -46,3 +46,6 @@ Local rule-based planning assistant: configurable work window, priority-based sc
 
 ## v0.9.0
 Online shared calendars use the existing D1 and Cloudflare Access configuration. Owners grant viewer/editor access by email; those emails must also be allowed by the Access policy. Shared events contain only title and date, separate from private sync. No invitation emails, assignments, history or offline shared editing. Verify with two authorized accounts before relying on collaboration.
+
+## v1.0.0-rc.1
+Release candidate: sync checks the authenticated account before transmitting local activities and confirms first-time linking; the server rejects mismatched account assertions. Stored activities reject duplicate IDs and invalid dates. Production sign-off remains pending; see docs/release-checklist.md.
