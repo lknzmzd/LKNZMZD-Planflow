@@ -34,3 +34,6 @@ Optional. Sign-in is handled by Cloudflare Access, data is kept in one D1 row pe
 3. Pages project > Settings > Bindings: add a D1 binding named `DB`.
 4. Pages project > Settings > Variables and Secrets: add `TEAM_DOMAIN` (`https://<team>.cloudflareaccess.com`) and `POLICY_AUD`.
 5. Merge this release, or redeploy, so the settings take effect.
+
+## v0.6.0
+Open pending activities as Google Calendar or Outlook web event drafts. Timed events are converted from device-local time to UTC; untimed events use all-day dates. Links transmit the selected title, notes and dates to the provider when clicked. No OAuth, automatic synchronization, or recurrence transfer. Existing ICS import/export remains available.
