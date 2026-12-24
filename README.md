@@ -40,3 +40,6 @@ Open pending activities as Google Calendar or Outlook web event drafts. Timed ev
 
 ## v0.7.0
 Ecosystem integration inbox: import versioned JSON activity transfers by file or paste, with explicit confirmation and source/external ID deduplication. See docs/integration.md. Other applications must implement the producer format separately; no live cross-app sync.
+
+## v0.8.0
+Local rule-based planning assistant: configurable work window, priority-based schedule proposals, conflict and deadline review, weekly workload estimates and confirmation before applying. JARVIS-compatible read-only JSON command preview supports briefing and propose_schedule. No remote AI or JARVIS connection; see docs/intelligence.md.
