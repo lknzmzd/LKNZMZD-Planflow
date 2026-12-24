@@ -37,3 +37,6 @@ Optional. Sign-in is handled by Cloudflare Access, data is kept in one D1 row pe
 
 ## v0.6.0
 Open pending activities as Google Calendar or Outlook web event drafts. Timed events are converted from device-local time to UTC; untimed events use all-day dates. Links transmit the selected title, notes and dates to the provider when clicked. No OAuth, automatic synchronization, or recurrence transfer. Existing ICS import/export remains available.
+
+## v0.7.0
+Ecosystem integration inbox: import versioned JSON activity transfers by file or paste, with explicit confirmation and source/external ID deduplication. See docs/integration.md. Other applications must implement the producer format separately; no live cross-app sync.
