@@ -43,3 +43,6 @@ Ecosystem integration inbox: import versioned JSON activity transfers by file or
 
 ## v0.8.0
 Local rule-based planning assistant: configurable work window, priority-based schedule proposals, conflict and deadline review, weekly workload estimates and confirmation before applying. JARVIS-compatible read-only JSON command preview supports briefing and propose_schedule. No remote AI or JARVIS connection; see docs/intelligence.md.
+
+## v0.9.0
+Online shared calendars use the existing D1 and Cloudflare Access configuration. Owners grant viewer/editor access by email; those emails must also be allowed by the Access policy. Shared events contain only title and date, separate from private sync. No invitation emails, assignments, history or offline shared editing. Verify with two authorized accounts before relying on collaboration.
