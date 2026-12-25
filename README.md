@@ -64,3 +64,6 @@ Five-column Kanban with drag-and-drop and accessible status selectors, project/p
 
 ## v1.4.0-preview.1
 Habit workspace with weekly targets, daily check-ins, historical weeks, consecutive-day streaks, archive/restore and separate JSON backup. Habit data is device-local and not included in activity sync or activity backups. Weekly targets are flexible counts, not assigned weekdays. No habit reminders yet.
+
+## v1.5.0-preview.1
+Focus studio with timestamp-based persistent timers, pause/resume, early finish, discard, linked activities, focus/break modes, session history, project time reports and actual vs estimated activity duration. Separate device-local JSON backup. No background alarms or cloud synchronization for focus history; elapsed time includes time away from the browser while running.
