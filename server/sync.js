@@ -8,8 +8,8 @@ export async function handleSync(request,env,fetcher){
 if(!configured(env))return reply({error:'not-configured'},503);
 const user=await userEmail(request,env,fetcher);if(!user)return reply({error:'signed-out'},401);
 if(request.headers.get('Origin')!==new URL(request.url).origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return reply({error:'forbidden'},403);
-const text=await request.text();if(text.length>LIMIT)return reply({error:'too-large'},413);
-let records,expectedUser;try{const p=JSON.parse(text);records=p.records;expectedUser=p.expectedUser}catch{}if(expectedUser!==undefined&&expectedUser!==user)return reply({error:'account-mismatch'},409);if(!okRecords(records))return reply({error:'invalid'},400);
+const text=await request.text();if(new TextEncoder().encode(text).length>LIMIT)return reply({error:'too-large'},413);
+let records,expectedUser;try{const p=JSON.parse(text);records=p.records;expectedUser=p.expectedUser}catch{}if(expectedUser!==user)return reply({error:'account-mismatch'},409);if(!okRecords(records))return reply({error:'invalid'},400);
 await env.DB.prepare('CREATE TABLE IF NOT EXISTS sync (user TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL)').run();
 await env.DB.prepare("INSERT OR IGNORE INTO sync (user,rev,data) VALUES (?,0,'{}')").bind(user).run();
 // Retry if another device wrote between our read and write.
