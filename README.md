@@ -67,3 +67,6 @@ Habit workspace with weekly targets, daily check-ins, historical weeks, consecut
 
 ## v1.5.0-preview.1
 Focus studio with timestamp-based persistent timers, pause/resume, early finish, discard, linked activities, focus/break modes, session history, project time reports and actual vs estimated activity duration. Separate device-local JSON backup. No background alarms or cloud synchronization for focus history; elapsed time includes time away from the browser while running.
+
+## v1.6.0-preview.1
+Day/week hourly timeline, duration-based event blocks, overlap lanes, 15-minute drag scheduling, unscheduled task tray and free-slot calculation with configurable working hours. Uses existing activity storage and sync. Availability excludes completed activities and untimed tasks. Working hours are device-local. No external free/busy lookup or multi-day events.
