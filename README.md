@@ -55,3 +55,6 @@ Sync now requires an explicit matching account assertion on every write, refresh
 
 ## v1.1.0-preview.1
 Workspace refresh: month calendar with event previews, weekly productivity insights, combined activity filters, sorting, duplication and persistent light/dark appearance. Completion metrics reflect recorded activity durations, not tracked time. Existing release verification gates still apply.
+
+## v1.2.0-preview.1
+Project grouping by activity project name, tags, editable checklist steps, project progress and quick task creation. Metadata is stored with activities and included in JSON backup and personal sync. Recurring and duplicated activities reset checklist completion. Projects are not independent entities; checklist steps do not have separate deadlines or assignments.
