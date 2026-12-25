@@ -58,3 +58,6 @@ Workspace refresh: month calendar with event previews, weekly productivity insig
 
 ## v1.2.0-preview.1
 Project grouping by activity project name, tags, editable checklist steps, project progress and quick task creation. Metadata is stored with activities and included in JSON backup and personal sync. Recurring and duplicated activities reset checklist completion. Projects are not independent entities; checklist steps do not have separate deadlines or assignments.
+
+## v1.3.0-preview.1
+Five-column Kanban with drag-and-drop and accessible status selectors, project/priority/search filters, overdue markers, WIP warning and quick creation. Board status is part of the existing activity record and syncs with personal data. Done uses the existing recurrence engine; recurring completed activities cannot be reopened from the board. No custom columns or manual ordering yet.
