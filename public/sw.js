@@ -1,7 +1,7 @@
 // build.mjs replaces __VERSION__ with a hash of the app files.
 const PREFIX='planflow-shell-',CACHE=PREFIX+'__VERSION__';
 // './' rather than index.html: Cloudflare Pages redirects /index.html to /.
-const ASSETS=['./','app.js','workspace.js','projects.js','board.js','habits.js','habit-ui.js','focus.js','focus-ui.js','timeline.js','workspace.css','core.js','ics.js','integration.js','shared.js','intelligence.js','calendar-links.js','calendar-links.css','week.js','storage.js','reminders.js','planner.js','sync.js','cloud.js','pwa.js','style.css','week.css','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
+const ASSETS=['./','app.js','workspace.js','projects.js','board.js','habits.js','habit-ui.js','focus.js','focus-ui.js','timeline.js','shifts.js','shift-ui.js','workspace.css','core.js','ics.js','integration.js','shared.js','intelligence.js','calendar-links.js','calendar-links.css','week.js','storage.js','reminders.js','planner.js','sync.js','cloud.js','pwa.js','style.css','week.css','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
 // Take over at once: waiting for a click left other tabs stuck on the old version.
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

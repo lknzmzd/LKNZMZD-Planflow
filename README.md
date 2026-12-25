@@ -70,3 +70,6 @@ Focus studio with timestamp-based persistent timers, pause/resume, early finish,
 
 ## v1.6.0-preview.1
 Day/week hourly timeline, duration-based event blocks, overlap lanes, 15-minute drag scheduling, unscheduled task tray and free-slot calculation with configurable working hours. Uses existing activity storage and sync. Availability excludes completed activities and untimed tasks. Working hours are device-local. No external free/busy lookup or multi-day events.
+
+## v1.7.0-preview.1
+Shift roster, editable templates, rotation generator, overnight shifts, unpaid breaks, monthly nominal hours and target variance, configurable rest warnings, separate roster backup, explicit calendar publishing with overnight splitting. Roster is local; published activities use existing sync. Reports attribute full shifts to their starting date and do not adjust for DST, payroll or statutory overtime. Republish after roster edits; generated blocks for that month are replaced.
