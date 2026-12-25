@@ -61,3 +61,6 @@ Project grouping by activity project name, tags, editable checklist steps, proje
 
 ## v1.3.0-preview.1
 Five-column Kanban with drag-and-drop and accessible status selectors, project/priority/search filters, overdue markers, WIP warning and quick creation. Board status is part of the existing activity record and syncs with personal data. Done uses the existing recurrence engine; recurring completed activities cannot be reopened from the board. No custom columns or manual ordering yet.
+
+## v1.4.0-preview.1
+Habit workspace with weekly targets, daily check-ins, historical weeks, consecutive-day streaks, archive/restore and separate JSON backup. Habit data is device-local and not included in activity sync or activity backups. Weekly targets are flexible counts, not assigned weekdays. No habit reminders yet.
