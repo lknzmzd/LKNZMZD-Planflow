@@ -52,3 +52,6 @@ Release candidate: sync checks the authenticated account before transmitting loc
 
 ## v1.0.0-rc.2
 Sync now requires an explicit matching account assertion on every write, refreshes the local snapshot after identity verification, and times out stalled requests after 15 seconds. Older cached clients must reload before syncing. rc.1 CI passed (run 51659311353); rc.2 requires fresh CI and live two-account verification.
+
+## v1.1.0-preview.1
+Workspace refresh: month calendar with event previews, weekly productivity insights, combined activity filters, sorting, duplication and persistent light/dark appearance. Completion metrics reflect recorded activity durations, not tracked time. Existing release verification gates still apply.
