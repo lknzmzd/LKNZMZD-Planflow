@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 220" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0.05" y2="1">
+      <stop stop-color="#f8e5c7"/><stop offset=".48" stop-color="#ffefd3"/><stop offset=".8" stop-color="#f8c892"/>
+    </linearGradient>
+    <linearGradient id="lake" x2=".95" y2=".25">
+      <stop stop-color="#ffdeb4"/><stop offset=".64" stop-color="#ffdfae"/><stop offset=".89" stop-color="#8cbab2"/><stop offset="1" stop-color="#639d9a"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#799991"/><stop offset="1" stop-color="#abb7a0"/>
+    </linearGradient>
+    <linearGradient id="light">
+      <stop offset=".13" stop-color="#f9edda"/><stop offset=".36" stop-color="#f9edda" stop-opacity=".85"/><stop offset=".6" stop-color="#ffe4c1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ff9a54"/><stop offset="1" stop-color="#ffb562"/>
+    </linearGradient>
+    <filter id="paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="pine" d="M0 0 -1-8 -5-7 -3-9 -9-8 -5-11 -7-11 -3-14 -7-13 -6-14 -10-14 -6-16 -4-19 -8-18 -5-20 -7-20 -4-23 -2-26 -6-24 -3-28 -5-27 -2-32 -4-31 -1-37 0-44 1-37 4-31 2-32 5-27 3-28 7-24 3-25 5-22 8-20 5-20 9-17 4-18 7-15 10-13 6-14 8-12 3-13 7-10 5-11 10-7 5-8 6-7 1-8 1 0Z"/>
+    <g id="stand">
+      <use href="#pine" transform="translate(0 1) scale(.5 .44)"/>
+      <use href="#pine" transform="translate(5 2) scale(.52 .7)"/>
+      <use href="#pine" transform="translate(12 1) scale(.27 .46)"/>
+      <use href="#pine" transform="translate(17 3) scale(.54 .66)"/>
+      <use href="#pine" transform="translate(23 0) scale(.3 .33)"/>
+      <use href="#pine" transform="translate(27 4) scale(.58 .86)"/>
+      <use href="#pine" transform="translate(32 1) scale(.46 .56)"/>
+      <use href="#pine" transform="translate(38 3) scale(.45 .72)"/>
+      <use href="#pine" transform="translate(44 1) scale(.5 .48)"/>
+      <path d="M-1-8h46V3H-1z"/>
+    </g>
+    <g id="forest">
+      <use href="#stand"/>
+      <use href="#stand" transform="translate(85 -3) scale(-1 .68)"/>
+      <use href="#stand" transform="translate(84 -1) scale(.88 .94)"/>
+      <use href="#stand" transform="translate(154 -1) scale(-.8 .8)"/>
+    </g>
+    <path id="bird" d="M0 0Q5 0 8 4 11 0 17 1Q11 2.5 8 7 6 3.5 0 0"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1050v220H0z"/>
+  <circle fill="url(#sun)" cx="707" cy="79" r="52"/>
+  <g fill="#fff5db">
+    <path d="M410 29q55-1 75-6 28-8 44 0 20-9 43 2l43 3-83 2zM763 30l32-2q18-8 33-5 41-15 77-6 22-4 32 0l82 3-87 5-172 6Z" opacity=".8"/>
+    <path d="M520 59l70-5q12-9 37-3 15-3 33 4l29 2-95 3ZM731 68l51-4 32-1 49 6ZM386 92l101-15 200 3-97 7z" opacity=".66"/>
+  </g>
+  <!-- Granite and sunlit slopes above the waterline. -->
+  <path fill="#edc498" d="M250 129 405 78 448 86 509 57 528 67 552 64 579 73 594 73 619 91 656 98 675 107 710 97 735 101 816 58 891 77 996 36 1050 90V170H250Z"/>
+  <path fill="#d8b695" d="m384 130 102-11 42-19 20 1 51-15 31 16 21 3 12 6 35 6 47-14 35-14 19 5 31-21 45 14 67-28 108 40v60H384Z"/>
+  <path fill="url(#ridge)" d="M644 151l48-21 40-12 29-20 14-7 39-29 17 5 13-6 21 10 41-31 11-2 12-10 8 5 10 1 15 11 17 5 18 19 53 24v72Z"/>
+  <path fill="#fbe1bc" d="m730 119 43-30 41-27-1 11-14 7-5 7-13 1-8 9-9 3-10 9 23-8-12 7Zm66-11 29-27 19-20-4 14-10 5-5 9-5-3-7 11Zm35 0 26-31 8-6 41-31 11-2 12-10-19 26 3-10-11 9-15 10 7-3-15 14-8 3-3 5-17 6-10 12Zm48-17 21-16 12-12 6-4-1-7 14-21 5 12 12 8 4 8-17-10-4 2-6 10-8 3-9 12-17 6Z"/>
+  <path fill="#5b8885" d="m760 135 44-23 23-6 19-14 23-7 15-12 23-8-31 26-11 16 17-11 24-11 25-19 8-2 22-18 19 7 31-14 39-3v111z"/>
+  <path fill="#abc0ab" d="M0 125 265 66 390 88 471 59 498 70 516 77 531 76 571 98 600 104 618 117 676 140 725 161H0Z"/>
+  <path fill="#7fa49a" d="M140 123 295 130 364 84 393 95 417 98 453 88 493 102 543 110 566 119 593 118 643 137 687 146 707 159H0Z"/>
+  <path fill="#588886" d="M0 131 293 95 372 121 431 115 489 125 509 124 567 145 606 141 642 147 688 157 637 166 0 178Z"/>
+  <path fill="#427575" d="M701 154 754 137 811 124 876 105 908 86 950 76 982 62 1050 42V165Z"/>
+  <path fill="#fff0cb" d="M502 153h486v8H502z"/>
+  <path fill="url(#lake)" d="M0 154h1050v66H0z"/>
+  <path fill="#ffeac3" d="M749 155l-78 3 122 1-117 4 58 1-93 2 72 3-155 6 101-1-14 10 112-6 70-12-29-6Z"/>
+  <path fill="#54918d" opacity=".48" d="m840 162 163-1 4 59-440 0 172-8 70-2-29-4 89-12-69-1 83-6-46-2 87-8-107-2 74-5-112-2z"/>
+  <path fill="#fff2ce" d="m692 157 51 1-61 2 22 1-92 3 103 1-21 3 53 1-33 2 14 1-72 4 28 1-58 6 86-4 48 1-24 3 33 2-62 1 45 3-57 3 9 1-56 4 73 1-81 4 108-2-18-3 34-3-19-2 73-3-69-1 22-3-10-1 30-3-39-5 71-4-49 1-8-2 42-2-63-4 17-3-35-1Z"/>
+  <path fill="#ffb167" d="M680 158h40l-8 1h-39Zm10 5 57-1-31 2zm19 6h-46l36-2zm-11 5h37l-42 2-32-1zm8 7h-64l85-2zm-21 4h39l-47 2zm27 6-36 1 16-2zm-59 8 44-2-18 2z"/>
+  <g fill="#316565">
+    <path d="m0 113 335 16 95 8 32-4 41 10 46 3 53 12 31 3-29 2-69-1-61 11-474-11Z"/>
+    <use href="#forest" transform="translate(461 139) rotate(9) scale(.91 .54)"/>
+    <use href="#forest" transform="translate(539 155) rotate(3) scale(.5 .34)"/>
+    <path d="M769 157l36-4 16-5 40-5 72-29 117-43v89H810Z"/>
+    <use href="#forest" transform="translate(788 156) rotate(-8) scale(.5 .37)"/>
+    <use href="#forest" transform="translate(853 147) rotate(-21) scale(1.05 .72)"/>
+  </g>
+  <g fill="#235555">
+    <path d="m836 169 34-5 35-6 74-33 71-24v72l-180-1z"/>
+    <use href="#forest" transform="translate(857 168) rotate(-10) scale(.56 .62)"/>
+    <use href="#forest" transform="translate(907 161) rotate(-16) scale(1.2 1.1)"/>
+    <use href="#pine" transform="translate(944 153) scale(1.06 1.36)"/>
+    <use href="#pine" transform="translate(957 155) scale(1 1.7)"/>
+  </g>
+  <g fill="#fcdcb1">
+    <path d="M888 176h64l-51 1ZM813 200l69-3-33 3zm75-13 43-2-20 2ZM682 210l78-5-23 3zm98 1 48-4-28 4Z"/>
+  </g>
+  <!-- A single sail at the mouth of the inlet. -->
+  <path fill="#21484a" d="M749 189h36l-7 4h-24ZM766 147h1v41h-1z"/>
+  <path fill="#fff9df" d="m764.5 151-.5 35-12-.5q6-19 12.5-34.5Z"/>
+  <path fill="#d57040" d="m769 155 13 32-14-1z"/>
+  <path fill="#346061" opacity=".42" d="m752 195 28-1-7 3 6 1-28 1 13-2Zm8 6h13l-12 2Zm2 4h12l-9 1Z"/>
+  <g fill="#143f40">
+    <path d="M0 123 326 130 390 144 439 160 500 174 527 185 556 185 599 195 644 199 605 202 474 201 398 220H0z"/>
+    <use href="#forest" transform="translate(394 158) rotate(14) scale(1.04 1.06)"/>
+    <use href="#forest" transform="translate(496 180) rotate(10) scale(.73 .56)"/>
+    <use href="#pine" transform="translate(448 173) scale(1.45 1.95)"/>
+    <use href="#pine" transform="translate(475 177) scale(1.25 1.58)"/>
+    <use href="#pine" transform="translate(540 193) scale(.7 .94)"/>
+    <path d="m782 220 65-10 37-9 21-2 53-19 64-34 28-11v85Z"/>
+    <use href="#forest" transform="translate(858 211) rotate(-10) scale(.74 .71)"/>
+    <use href="#forest" transform="translate(938 200) rotate(-16) scale(1.31 1.4)"/>
+    <use href="#pine" transform="translate(929 206) scale(1.15 1.48)"/>
+    <use href="#pine" transform="translate(978 188) scale(1.35 2.22)"/>
+    <use href="#pine" transform="translate(1004 183) scale(1.77 3.17)"/>
+    <use href="#pine" transform="translate(1019 175) scale(1.4 2.33)"/>
+    <use href="#pine" transform="translate(1043 174) scale(2.1 3.9)"/>
+    <use href="#bird" transform="translate(584 49) rotate(-15) scale(.76)"/>
+    <use href="#bird" transform="translate(605 36) rotate(8)"/>
+    <use href="#bird" transform="translate(627 31) rotate(-12) scale(.62)"/>
+    <use href="#bird" transform="translate(639 47) rotate(-8) scale(.56)"/>
+  </g>
+  <path fill="url(#light)" d="M0 0h1050v220H0z"/>
+  <path fill="#887357" opacity=".15" filter="url(#paper)" d="M0 0h1050v220H0z"/>
+</svg>

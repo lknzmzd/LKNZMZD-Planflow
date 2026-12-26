@@ -1,1 +1,444 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Plan your days, appointments and deadlines privately with LKNZMZD Planflow."><title>Planflow | LKNZMZD</title><meta name="theme-color" content="#152139"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Planflow"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="week.css"><link rel="stylesheet" href="calendar-links.css"><link rel="stylesheet" href="workspace.css"></head><body><aside><a href="https://lknzmzd.xyz">LKNZMZD /</a><h1>Planflow</h1><p>Personal planning workspace</p><nav><button data-view="today">Today</button><button data-view="goals">Goals</button><button data-view="shifts">Shifts</button><button data-view="timeline">Timeline</button><button data-view="month">Month calendar</button><button data-view="focus">Focus</button><button data-view="habits">Habits</button><button data-view="board">Kanban</button><button data-view="projects">Projects</button><button data-view="analytics">Insights</button><button data-view="week">Weekly planner</button><button data-view="all">All activities</button><button data-view="upcoming">Upcoming</button><button data-view="overdue">Overdue</button></nav><button id="theme-toggle">Toggle appearance</button><button id="ics-export">Export calendar (.ics)</button><label class="import">Import calendar<input id="ics-import" type="file" accept=".ics,text/calendar"></label><button id="export">Export backup</button><label class="import">Import backup<input id="import" type="file" accept=".json,application/json"></label><button id="shared-open">Shared calendars</button><button id="intel-open">Planning assistant</button><button id="integration-open">Ecosystem integrations</button><button id="sync">Sync</button><small id="sync-state" role="status" class="sync-state"></small><button id="install" hidden>Install app</button><p id="ios-hint" class="hint" hidden>To install: Share, then Add to Home Screen.</p><small><span id="connection" role="status"></span><br><span id="persistence"></span><br>Local storage · v1.8.0-preview.1</small></aside><main><header><div><small>YOUR WORKSPACE</small><h2 id="heading">Today</h2></div><button id="new" class="primary">+ New activity</button></header><div id="update" hidden><span>A new version is ready.</span><button id="update-now" class="primary">Reload to update</button></div><div id="reminders" role="alert" hidden><div><strong>Reminder</strong><div id="reminder-list"></div></div><button id="reminders-close">Dismiss</button></div><form id="quick"><input id="quick-text" maxlength="300" autocomplete="off" aria-label="Quick add" placeholder="Quick add: Dentist tomorrow 14:30 45m !high"><button class="primary">Add</button></form><small class="note">Understands today, tomorrow, weekday names, times, 45m or 2h, !high, !low, every week.</small><div id="undo" role="status" hidden><span id="undo-text"></span><button id="undo-button">Undo</button></div><div id="status" role="status"></div><button id="restore" hidden>Restore last saved copy</button><section id="stats"></section><section id="goal-panel" class="panel" hidden><h3>Goals & milestones</h3><p id="goal-summary"></p><form id="goal-form" class="goal-form"><label>Goal title<input id="goal-title" required maxlength="120" placeholder="Build emergency fund"></label><label>Target<input id="goal-target" required type="number" min=".01" max="1000000000000" step="any"></label><label>Current progress<input id="goal-current" required type="number" min="0" max="1000000000000" value="0" step="any"></label><label>Unit<input id="goal-unit" maxlength="24" placeholder="EUR, hours, tasks"></label><label>Deadline<input id="goal-deadline" type="date"></label><label>Linked project name<input id="goal-project" maxlength="100" placeholder="Optional"></label><button class="primary">Create goal</button></form><p id="goal-status" role="status"></p><div id="goal-list"></div><button id="goal-export">Export goals</button><label>Import goals backup<input id="goal-import" type="file" accept=".json,application/json"></label><small>Goal progress is manual. Linked projects display activity completion but do not change goal values automatically. Goals are stored on this device.</small></section><section id="shift-panel" class="panel" hidden><h3>Shift roster</h3><label>Month<input id="shift-month" type="month"></label><p id="shift-summary"></p><form id="shift-settings" class="shift-form"><label>Monthly target hours<input id="shift-target" type="number" min="0" max="744" step=".25"></label><label>Rest target hours<input id="shift-rest" type="number" min="0" max="48" step=".25"></label><button>Save settings</button></form><div id="shift-grid"></div><h3>Rest warnings</h3><div id="shift-warnings"></div><h3>Shift templates</h3><div id="shift-templates"></div><form id="shift-template-form" class="shift-form"><label>Code<input id="shift-code" required maxlength="12"></label><label>Start<input id="shift-start" type="time" required></label><label>End<input id="shift-end" type="time" required></label><label>Unpaid break minutes<input id="shift-break" type="number" min="0" value="0" required></label><button>Save template</button></form><h3>Rotation generator</h3><form id="shift-rotation" class="shift-form"><label>Start date<input id="shift-from" type="date" required></label><label>Pattern<input id="shift-pattern" value="A,A,A,A,A,OFF,OFF,B,B,B,B,B,OFF,OFF" required></label><label>Days<input id="shift-count" type="number" min="1" max="366" value="28" required></label><button>Generate roster</button></form><p id="shift-status" role="status"></p><button id="shift-calendar">Publish month to calendar</button><button id="shift-export">Export roster</button><label>Import roster<input id="shift-import" type="file" accept=".json,application/json"></label><small>Roster settings are local. Reports use nominal clock hours, not payroll or legal overtime rules. Calendar blocks include breaks.</small></section><section id="timeline-panel" class="panel" hidden><div class="timeline-toolbar"><label>View<select id="timeline-mode"><option value="week">Week</option><option value="day">Day</option></select></label><label>Date<input id="timeline-date" type="date"></label><label>Work starts<input id="timeline-start" type="time" value="09:00"></label><label>Work ends<input id="timeline-end" type="time" value="18:00"></label></div><div class="toolbar"><button id="timeline-prev">Previous</button><button id="timeline-today">Today</button><button id="timeline-next">Next</button></div><p>Click an hour to create an activity. Drag activities to reschedule in 15-minute increments.</p><div class="timeline-scroll"><div id="timeline-grid"></div></div><h3>Unscheduled activities</h3><div id="timeline-unscheduled"></div><h3>Available time within working hours</h3><div id="timeline-free"></div></section><section id="focus-panel" class="panel" hidden><h3>Focus studio</h3><div class="focus-clock" id="focus-clock">25:00</div><p id="focus-current"></p><form id="focus-form" class="focus-form"><label>Session<select id="focus-mode"><option value="focus">Focus / Pomodoro</option><option value="break">Break</option></select></label><label>Minutes<input id="focus-minutes" type="number" min="1" max="180" value="25" required></label><label>Activity<select id="focus-task"><option value="">No linked activity</option></select></label><button id="focus-start" class="primary">Start session</button></form><div class="focus-controls"><button id="focus-pause">Pause</button><button id="focus-finish">Finish and log</button><button id="focus-discard">Discard</button></div><p id="focus-status" role="status"></p><h3>Time reports</h3><p id="focus-summary"></p><h4>By project</h4><div id="focus-report"></div><h4>Actual vs estimated activity time</h4><div id="focus-task-report"></div><h4>Recent sessions</h4><div id="focus-history"></div><button id="focus-export">Export focus history</button><label>Import focus backup<input id="focus-import" type="file" accept=".json,application/json"></label><small>Focus history is device-local. Completion is recorded when the app is running or reopened.</small></section><section id="habit-panel" class="panel" hidden><h3>Routine tracker</h3><p id="habit-summary"></p><form id="habit-form" class="habit-form"><label>Habit<input id="habit-title" maxlength="100" required placeholder="Read, exercise, study"></label><label>Days per week<input id="habit-target" type="number" min="1" max="7" value="7" required></label><button class="primary">Add habit</button></form><div class="toolbar"><button id="habit-prev">Previous</button><strong id="habit-week"></strong><button id="habit-next">Next</button><button id="habit-today">This week</button></div><label class="habit-archive"><input id="habit-archived" type="checkbox"> Show archived</label><p id="habit-status" role="status"></p><div id="habit-grid"></div><button id="habit-export">Export habits</button><label>Import habit backup<input id="habit-import" type="file" accept=".json,application/json"></label><small>Habit history is stored on this device only. Export separately for backup.</small></section><section id="board-panel" class="panel" hidden><div class="board-toolbar"><label>Project<select id="board-project"><option value="">All projects</option></select></label><label>Priority<select id="board-priority"><option value="">All</option><option>high</option><option>normal</option><option>low</option></select></label><label>Search<input id="board-search" placeholder="Find tasks"></label></div><p>Drag cards between columns or use the status selector. Completing a recurring task creates its next occurrence.</p><div id="board-grid"></div></section><section id="projects-panel" class="panel" hidden></section><section id="insights" class="panel" hidden></section><section id="week-panel" class="panel" hidden><div class="toolbar"><button id="week-prev">Previous week</button><strong id="week-label"></strong><button id="week-today">This week</button><button id="week-next">Next week</button></div><div id="week-grid"></div><small>Drag an activity to another day, or click it to change its date and time.</small></section><div class="layout"><section class="panel"><div class="toolbar"><button id="prev" aria-label="Previous month">‹</button><h3 id="month"></h3><button id="next" aria-label="Next month">›</button></div><div id="calendar"></div></section><section class="panel"><div class="toolbar"><h3>Agenda</h3><button id="plan">Plan my day</button></div><input id="search" placeholder="Search activities" aria-label="Search activities"><small>Calendar links open an event draft with the selected activity details in the external provider. They do not synchronize changes.</small><div class="filters"><label>Category<select id="filter-category"><option value="">All</option><option>Personal</option><option>Work</option><option>Business</option><option>Education</option></select></label><label>Priority<select id="filter-priority"><option value="">All</option><option>high</option><option>normal</option><option>low</option></select></label><label>Status<select id="filter-state"><option value="">All</option><option value="pending">Pending</option><option value="done">Completed</option></select></label><label>Type<select id="filter-type"><option value="">All</option><option>task</option><option>appointment</option><option>deadline</option></select></label><label>Sort<select id="filter-sort"><option value="date">Date</option><option value="priority">Priority</option><option value="title">Title</option></select></label><button id="filter-reset">Reset</button></div><div id="agenda"></div></section></div></main><dialog id="editor"><form id="form"><h2>Activity</h2><label>Title<input name="title" required maxlength="200"></label><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time"></label><label>Duration (minutes)<input name="duration" type="number" min="5" max="1440" step="1" value="30" required></label><label>Type<select name="type"><option>task</option><option>appointment</option><option>deadline</option></select></label><label>Category<select name="category"><option>Personal</option><option>Work</option><option>Business</option><option>Education</option></select></label><label>Priority<select name="priority"><option>normal</option><option>high</option><option>low</option></select></label><label>Repeat<select name="repeat"><option>none</option><option>daily</option><option>weekdays</option><option>weekly</option><option>biweekly</option><option>monthly</option><option>yearly</option></select></label><label>Repeat until (optional)<input name="repeatUntil" type="date"></label><label>Reminder<select name="remind"><option value="">none</option><option value="0">at start time</option><option value="10">10 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label><small class="note">Alerts appear while Planflow is open. Activities without a time use 09:00.</small><label>Workflow status<select name="boardStage"><option value="backlog">Backlog</option><option value="todo">To do</option><option value="doing">In progress</option><option value="blocked">Blocked</option></select></label><label>Project<input name="project" maxlength="100" placeholder="e.g. JARVIS"></label><label>Tags<input name="tagsText" maxlength="1000" placeholder="robotics, development"></label><label>Checklist / subtasks<textarea name="checklistText" rows="5" maxlength="10000" placeholder="One step per line"></textarea></label><label>Notes<textarea name="notes" maxlength="4000"></textarea></label><div class="toolbar"><button type="button" id="cancel">Cancel</button><button class="primary">Save activity</button></div></form></dialog><dialog id="integration-dialog"><form id="integration-form"><h2>LKNZMZD integrations</h2><p>Import a version 1 activity transfer from another LKNZMZD application. Imports require confirmation and do not update existing activities.</p><p><a href="https://workflow.lknzmzd.com" target="_blank" rel="noopener noreferrer">Workflow</a> · <a href="https://career.lknzmzd.com" target="_blank" rel="noopener noreferrer">Career</a> · <a href="https://learnflow.lknzmzd.com" target="_blank" rel="noopener noreferrer">LearnFlow</a> · <a href="https://ownit.lknzmzd.com" target="_blank" rel="noopener noreferrer">OwnIt</a> · <a href="https://notehub.lknzmzd.com" target="_blank" rel="noopener noreferrer">Notehub</a></p><label>Transfer file<input id="integration-file" type="file" accept=".json,application/json"></label><label>Transfer JSON<textarea id="integration-text" required maxlength="1000000" rows="8"></textarea></label><p id="integration-status" role="status"></p><div class="toolbar"><button type="button" id="integration-close">Close</button><button class="primary">Import activities</button></div></form></dialog><dialog id="intel-dialog"><h2>Planning assistant</h2><p>Local rule-based recommendations. Existing appointments stay unchanged.</p><label>Date<input id="intel-date" type="date"></label><label>Start<input id="intel-start" type="time" value="09:00"></label><label>End<input id="intel-end" type="time" value="18:00"></label><button id="intel-refresh">Refresh briefing</button><div id="intel-result" role="status"></div><button id="intel-apply" class="primary" disabled>Apply suggested schedule</button><details><summary>JARVIS command preview</summary><label>Command JSON<textarea id="intel-input" rows="4" maxlength="4000"></textarea></label><button id="intel-command">Preview command</button><label>Result<textarea id="intel-output" rows="6" readonly></textarea></label></details><button id="intel-close">Close</button></dialog><dialog id="shared-dialog"><h2>Shared calendars</h2><p>Online only. Private activities are never copied automatically.</p><p id="shared-status" role="status"></p><label>New calendar name<input id="shared-name" maxlength="100"></label><button id="shared-create">Create calendar</button><label>Calendar<select id="shared-space"></select></label><button id="shared-refresh">Refresh</button><div id="shared-events"></div><section id="shared-write" hidden><label>Shared event title<input id="shared-title" maxlength="200"></label><label>Date<input id="shared-date" type="date"></label><button id="shared-add">Add shared event</button></section><section id="shared-owner" hidden><label>Member email<input id="shared-email" type="email"></label><label>Role<select id="shared-role"><option>viewer</option><option>editor</option></select></label><button id="shared-member">Grant or update access</button><button id="shared-revoke">Revoke access</button></section><button id="shared-close">Close</button></dialog><script type="module" src="shared.js"></script><script type="module" src="app.js"></script><script type="module" src="pwa.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Plan your day, organize your projects and make time to focus with LKNZMZD Planflow.">
+  <title>My day · Planflow</title>
+  <meta name="theme-color" content="#f7f8f5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Planflow">
+  <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="week.css">
+  <link rel="stylesheet" href="calendar-links.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to planner</a>
+  <aside id="sidebar">
+    <div class="brand">
+      <button data-view="today" aria-label="Planflow home"><img src="mark.svg" alt="" width="34" height="34">Planflow</button>
+      <button id="close-drawer" class="icon-button mobile" aria-label="Close menu" data-icon="close"></button>
+    </div>
+    <button class="open-search" data-action="commands" data-icon="search">Search<kbd id="shortcut">Ctrl K</kbd></button>
+    <nav aria-label="Workspace">
+      <h2>Workspace</h2>
+      <button data-view="today" data-icon="sun">My day<span id="due-count"></span></button>
+      <button data-view="upcoming" data-icon="upcoming">Upcoming</button>
+      <button data-view="month" data-icon="calendar">Calendar</button>
+      <button data-view="all" data-icon="list">All activities</button>
+      <button data-view="overdue" data-icon="alert">Overdue<span id="late-count"></span></button>
+      <button data-view="projects" data-icon="folder">Projects</button>
+      <button data-view="board" data-icon="board">Kanban board</button>
+      <h2>Personal</h2>
+      <button data-view="focus" data-icon="timer">Focus timer</button>
+      <button data-view="habits" data-icon="habits">Habits</button>
+      <button data-view="goals" data-icon="goal">Goals</button>
+      <button data-view="shifts" data-icon="case">Shifts</button>
+      <button data-view="analytics" data-icon="chart">Insights</button>
+    </nav>
+    <div class="side-footer">
+      <button data-action="settings" data-icon="settings">Settings &amp; data</button>
+      <button data-action="settings" class="profile">
+        <span class="avatar" data-icon="user"></span>
+        <span><strong id="profile-name">Personal space</strong><small id="space-mode"></small></span>
+        <span data-icon="more"></span>
+      </button>
+    </div>
+  </aside>
+  <dialog id="drawer" aria-label="Workspace menu"></dialog>
+  <main id="content" tabindex="-1">
+    <header class="topbar">
+      <button class="icon-button desktop" id="collapse" data-icon="panel" aria-label="Toggle sidebar" title="Toggle sidebar" aria-controls="sidebar" aria-expanded="true"></button>
+      <button class="icon-button mobile" data-action="menu" data-icon="menu" aria-label="Open menu"></button>
+      <h1 id="heading">My day</h1>
+      <div class="date-steps" id="date-steps">
+        <button id="day-prev" class="icon-button" data-icon="prev" aria-label="Previous day"></button>
+        <button id="back-today" data-view="today" hidden>Today</button>
+        <button id="day-next" class="icon-button" data-icon="next" aria-label="Next day"></button>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button mobile" data-action="commands" data-icon="search" aria-label="Search Planflow"></button>
+        <button id="theme-toggle" class="icon-button" aria-label="Toggle appearance"></button>
+        <button id="intel-open" data-icon="spark">Plan my day</button>
+        <button class="primary" id="new" data-icon="plus" aria-label="New activity">New activity</button>
+      </div>
+    </header>
+    <div id="update" class="notice" hidden><span>A new version is ready.</span><button id="update-now" class="primary">Reload to update</button></div>
+    <div id="reminders" class="notice" role="alert" hidden><div><strong>Reminder</strong><div id="reminder-list"></div></div><button id="reminders-close">Dismiss</button></div>
+    <div id="undo" role="status" hidden><span id="undo-text"></span><button id="undo-button">Undo</button><button id="undo-close" class="icon-button" aria-label="Dismiss" data-icon="close"></button></div>
+    <div id="status" role="status"></div>
+    <button id="restore" hidden>Restore last saved copy</button>
+
+    <section id="welcome" aria-labelledby="greeting">
+      <div class="welcome-copy">
+        <p id="date-label"></p>
+        <h2 id="greeting"></h2>
+        <p id="day-summary"></p>
+      </div>
+    </section>
+    <div id="calendar-tabs" class="segmented" role="group" aria-label="Calendar views" hidden>
+      <button data-view="month" data-icon="calendar">Month</button>
+      <button data-view="week" data-icon="week">Week</button>
+      <button data-view="timeline" data-icon="clock">Timeline</button>
+    </div>
+    <section id="week-panel" class="panel" hidden>
+      <div class="toolbar">
+      <button id="week-prev">Previous week</button><strong id="week-label"></strong>
+      <button id="week-today">This week</button>
+      <button id="week-next">Next week</button></div>
+      <div id="week-grid"></div>
+      <small>Drag an activity to another day, or click it to change its date and time.</small>
+    </section>
+    <div id="planner">
+      <div class="agenda-stack">
+        <section class="panel agenda-panel">
+          <div class="agenda-head">
+            <h2 id="agenda-title">Agenda</h2>
+            <div class="segmented" id="status-tabs" role="group" aria-label="Filter by status">
+              <button data-state="">All</button>
+              <button data-state="pending">Open</button>
+              <button data-state="done">Done</button>
+            </div>
+            <button id="filters-toggle" class="icon-button" data-icon="filter" aria-label="Search and filter activities" aria-controls="filters" aria-expanded="false" title="Search and filter activities"></button>
+          </div>
+          <div id="filters" hidden>
+            <input id="search" type="search" placeholder="Search in this view" aria-label="Search activities">
+            <div class="filters">
+            <label>Category<select id="filter-category"><option value="">All</option><option>Personal</option><option>Work</option><option>Business</option><option>Education</option></select></label>
+            <label>Priority<select id="filter-priority"><option value="">All</option><option>high</option><option>normal</option><option>low</option></select></label>
+            <label hidden>Status<select id="filter-state"><option value="">All</option><option value="pending">Pending</option><option value="done">Completed</option></select></label>
+            <label>Type<select id="filter-type"><option value="">All</option><option>task</option><option>appointment</option><option>deadline</option></select></label>
+            <label>Sort<select id="filter-sort"><option value="date">Date</option><option value="priority">Priority</option><option value="title">Title</option></select></label>
+            <button id="filter-reset">Reset</button></div>
+          </div>
+          <form id="quick">
+            <span data-icon="plus"></span>
+            <input id="quick-text" maxlength="300" autocomplete="off" aria-label="Quick add" placeholder="Add an activity…">
+            <button id="quick-help" type="button" class="icon-button" data-icon="help" aria-label="Quick add tips" aria-controls="quick-tips" aria-expanded="false" title="Quick add tips"></button>
+            <button class="icon-button" data-icon="enter" aria-label="Add activity" title="Add activity"></button>
+          </form>
+          <output id="quick-preview" for="quick-text"></output>
+          <small id="quick-tips" hidden>Try “Dentist tomorrow 14:30 45m !high” or “Review Friday 9am every week”. Leave out the date to use the selected day.</small>
+          <div id="agenda"></div>
+          <div id="empty" hidden>
+            <img src="plane.svg" width="160" height="82" alt="">
+            <h3 id="empty-title"></h3>
+            <p id="empty-note"></p>
+            <button id="filter-reset-empty" hidden>Clear filters</button>
+          </div>
+          <div id="starters" hidden>
+            <h3>Quick starts</h3>
+            <div id="templates"></div>
+          </div>
+          <button id="plan" data-icon="spark" hidden>Suggest times</button>
+        </section>
+        <section class="panel" id="daily-habits" hidden>
+          <div class="toolbar"><h2>Habits today</h2><button class="quiet" data-view="habits">All habits <span data-icon="next"></span></button></div>
+          <div id="daily-checks"></div>
+          <p id="habit-feedback" role="status"></p>
+        </section>
+      </div>
+      <div class="day-side">
+        <section class="panel month-panel">
+          <div class="toolbar">
+            <h2 id="month"></h2>
+            <button id="prev" class="icon-button" data-icon="prev" aria-label="Previous month"></button>
+            <button id="next" class="icon-button" data-icon="next" aria-label="Next month"></button>
+          </div>
+          <div id="calendar"></div>
+        </section>
+        <section id="mini-focus" aria-labelledby="timer-heading">
+          <div class="toolbar">
+            <h2 id="timer-heading" data-icon="timer">Focus timer</h2>
+            <button data-view="focus" data-icon="up" class="icon-button" aria-label="Open focus timer" title="Open focus timer"></button>
+          </div>
+          <div class="mini-line">
+            <span id="mini-time">25:00</span>
+            <button id="mini-control"></button>
+          </div>
+          <p id="mini-label" hidden></p>
+        </section>
+        <button id="mobile-plan" data-icon="spark">Plan my day</button>
+      </div>
+    </div>
+    <section id="goal-panel" class="panel" hidden>
+
+      <p id="goal-summary"></p>
+      <form id="goal-form" class="goal-form">
+        <label>Goal title<input id="goal-title" required maxlength="120" placeholder="Build emergency fund"></label>
+        <label>Target<input id="goal-target" required type="number" min=".01" max="1000000000000" step="any"></label>
+        <label>Current progress<input id="goal-current" required type="number" min="0" max="1000000000000" value="0" step="any"></label>
+        <label>Unit<input id="goal-unit" maxlength="24" placeholder="EUR, hours, tasks"></label>
+        <label>Deadline<input id="goal-deadline" type="date"></label>
+        <label>Linked project name<input list="project-options" id="goal-project" maxlength="100" placeholder="Optional"></label>
+        <label class="track-choice"><input id="goal-tracking" type="checkbox"> Count completed project activities automatically</label>
+        <button class="primary">Create goal</button>
+      </form>
+      <p id="goal-status" role="status"></p>
+      <div id="goal-list"></div>
+      <button id="goal-export">Export goals</button>
+      <label>Import goals backup<input id="goal-import" type="file" accept=".json,application/json"></label>
+      <small>Automatic goals follow the current number of completed activities in the linked project. Goals are stored on this device.</small>
+    </section>
+    <section id="shift-panel" class="panel" hidden>
+
+      <label>Month<input id="shift-month" type="month"></label>
+      <p id="shift-summary"></p>
+      <form id="shift-settings" class="shift-form">
+        <label>Monthly target hours<input id="shift-target" type="number" min="0" max="744" step=".25"></label>
+        <label>Rest target hours<input id="shift-rest" type="number" min="0" max="48" step=".25"></label>
+        <button>Save settings</button>
+      </form>
+      <div id="shift-grid"></div>
+      <h3>Rest warnings</h3>
+      <div id="shift-warnings"></div>
+      <h3>Shift templates</h3>
+      <div id="shift-templates"></div>
+      <form id="shift-template-form" class="shift-form">
+        <label>Code<input id="shift-code" required maxlength="12"></label>
+        <label>Start<input id="shift-start" type="time" required></label>
+        <label>End<input id="shift-end" type="time" required></label>
+        <label>Unpaid break minutes<input id="shift-break" type="number" min="0" value="0" required></label>
+        <button>Save template</button>
+      </form>
+      <h3>Rotation generator</h3>
+      <form id="shift-rotation" class="shift-form">
+        <label>Start date<input id="shift-from" type="date" required></label>
+        <label>Pattern<input id="shift-pattern" value="A,A,A,A,A,OFF,OFF,B,B,B,B,B,OFF,OFF" required></label>
+        <label>Days<input id="shift-count" type="number" min="1" max="366" value="28" required></label>
+        <button>Generate roster</button>
+      </form>
+      <p id="shift-status" role="status"></p>
+      <button id="shift-calendar">Publish month to calendar</button>
+      <button id="shift-export">Export roster</button>
+      <label>Import roster<input id="shift-import" type="file" accept=".json,application/json"></label>
+      <small>Roster settings are local. Reports use nominal clock hours, not payroll or legal overtime rules. Calendar blocks include breaks.</small>
+    </section>
+    <section id="timeline-panel" class="panel" hidden>
+      <div class="timeline-toolbar">
+      <label>View<select id="timeline-mode"><option value="week">Week</option><option value="day">Day</option></select></label>
+      <label>Date<input id="timeline-date" type="date"></label>
+      <label>Work starts<input id="timeline-start" type="time" value="09:00"></label>
+      <label>Work ends<input id="timeline-end" type="time" value="18:00"></label></div>
+      <div class="toolbar">
+      <button id="timeline-prev">Previous</button>
+      <button id="timeline-today">Today</button>
+      <button id="timeline-next">Next</button></div>
+      <p>Click an hour to create an activity. Drag activities to reschedule in 15-minute increments.</p>
+      <div class="timeline-scroll">
+      <div id="timeline-grid"></div></div>
+      <h3>Unscheduled activities</h3>
+      <div id="timeline-unscheduled"></div>
+      <h3>Available time within working hours</h3>
+      <div id="timeline-free"></div>
+    </section>
+    <section id="focus-panel" class="panel" hidden>
+
+      <div class="focus-clock" id="focus-clock">25:00</div>
+      <p id="focus-current"></p>
+      <form id="focus-form" class="focus-form">
+        <label>Session<select id="focus-mode"><option value="focus">Focus / Pomodoro</option><option value="break">Break</option></select></label>
+        <label>Minutes<input id="focus-minutes" type="number" min="1" max="180" value="25" required></label>
+        <label>Activity<select id="focus-task"><option value="">No linked activity</option></select></label>
+        <button id="focus-start" class="primary">Start session</button>
+      </form>
+      <div class="focus-controls">
+      <button id="focus-pause">Pause</button>
+      <button id="focus-finish">Finish and log</button>
+      <button id="focus-discard">Discard</button></div>
+      <p id="focus-status" role="status"></p>
+      <h3>Time reports</h3>
+      <p id="focus-summary"></p>
+      <h4>By project</h4>
+      <div id="focus-report"></div>
+      <h4>Actual vs estimated activity time</h4>
+      <div id="focus-task-report"></div>
+      <h4>Recent sessions</h4>
+      <div id="focus-history"></div>
+      <button id="focus-export">Export focus history</button>
+      <label>Import focus backup<input id="focus-import" type="file" accept=".json,application/json"></label>
+      <small>Focus history is device-local. Completion is recorded when the app is running or reopened.</small>
+    </section>
+    <section id="habit-panel" class="panel" hidden>
+
+      <p id="habit-summary"></p>
+      <form id="habit-form" class="habit-form">
+        <label>Habit<input id="habit-title" maxlength="100" required placeholder="Read, exercise, study"></label>
+        <label>Days per week<input id="habit-target" type="number" min="1" max="7" value="7" required></label>
+        <button class="primary">Add habit</button>
+      </form>
+      <div class="toolbar">
+      <button id="habit-prev">Previous</button><strong id="habit-week"></strong>
+      <button id="habit-next">Next</button>
+      <button id="habit-today">This week</button></div>
+      <label class="habit-archive">
+      <input id="habit-archived" type="checkbox"> Show archived</label>
+      <p id="habit-status" role="status"></p>
+      <div id="habit-grid"></div>
+      <button id="habit-export">Export habits</button>
+      <label>Import habit backup<input id="habit-import" type="file" accept=".json,application/json"></label>
+      <small>Habit history is stored on this device only. Export separately for backup.</small>
+    </section>
+    <section id="board-panel" class="panel" hidden>
+      <div class="board-toolbar">
+      <label>Project<select id="board-project"><option value="">All projects</option></select></label>
+      <label>Priority<select id="board-priority"><option value="">All</option><option>high</option><option>normal</option><option>low</option></select></label>
+      <label>Search<input id="board-search" placeholder="Find tasks"></label></div>
+      <p>Drag cards between columns or use the status selector. Completing a recurring task creates its next occurrence.</p>
+      <div id="board-grid"></div>
+    </section>
+    <section id="projects-panel" class="panel" hidden>
+    </section>
+    <section id="insights" class="panel" hidden>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Shortcuts">
+    <button data-view="today" data-icon="sun">My day</button>
+    <button data-view="month" data-icon="calendar">Calendar</button>
+    <button data-action="new" aria-label="New activity"><span data-icon="plus"></span></button>
+    <button data-view="focus" data-icon="timer">Focus</button>
+    <button data-action="menu" data-icon="menu">More</button>
+  </nav>
+
+  <dialog id="commands" aria-label="Search Planflow">
+    <div class="command-search">
+      <span data-icon="search"></span>
+      <input id="lookup" type="search" autocomplete="off" aria-label="Search activities and actions" role="combobox" aria-controls="matches" aria-expanded="true" placeholder="Search activities and actions…" autofocus>
+      <button data-dismiss aria-label="Close search" class="icon-button" data-icon="close"></button>
+    </div>
+    <div id="matches" role="listbox" aria-label="Matches"></div>
+    <small>↑ ↓ to navigate · Enter to open · Esc to close</small>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <div class="toolbar"><h2 id="settings-heading">Settings &amp; data</h2><button class="icon-button" data-icon="close" aria-label="Close settings" data-dismiss></button></div>
+    <form id="profile">
+      <label>Display name<input id="display-name" maxlength="32" autocomplete="off" placeholder="Optional, on this device"></label>
+      <button>Save</button>
+    </form>
+    <h3>Workspace</h3>
+    <div class="setting-options">
+      <button id="sync">Sync activities</button><button id="shared-open">Shared calendars</button>
+      <button id="integration-open">Integrations</button><button id="install" hidden>Install app</button>
+    </div>
+    <p id="sync-state" role="status"></p>
+    <p id="ios-hint" hidden>To install, tap Share and choose Add to Home Screen.</p>
+    <h3>Activities &amp; calendar</h3>
+    <div class="setting-options">
+      <button id="export">Export backup</button><label class="import">Import backup<input id="import" type="file" accept=".json,application/json"></label>
+      <button id="ics-export">Export calendar</button><label class="import">Import calendar<input id="ics-import" type="file" accept=".ics,text/calendar"></label>
+    </div>
+    <p>Habits, goals, shifts and focus history each have their own local backup under their workspace.</p>
+    <small><span id="connection" role="status"></span> · <span id="persistence"></span></small>
+    <footer><a href="https://lknzmzd.xyz">LKNZMZD</a> · Planflow v1.9.0-preview.1</footer>
+  </dialog>
+  <dialog id="activity-options" aria-labelledby="options-title">
+    <div class="toolbar"><h2 id="options-title"></h2><button class="icon-button" data-icon="close" aria-label="Close actions" data-dismiss></button></div>
+    <div id="option-buttons"></div>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="form">
+      <div class="toolbar"><h2 id="editor-heading">New activity</h2><button type="button" class="icon-button" id="cancel" data-icon="close" aria-label="Cancel"></button></div>
+      <label>Title<input name="title" required maxlength="200" autofocus placeholder="What are you planning?"></label>
+      <div class="form-grid">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Time<input name="time" type="time"></label>
+        <label>Minutes<input name="duration" type="number" min="5" max="1440" step="1" value="30" required></label>
+        <label>Type<select name="type"><option>task</option><option>appointment</option><option>deadline</option></select></label>
+        <label>Category<select name="category"><option>Personal</option><option>Work</option><option>Business</option><option>Education</option></select></label>
+        <label>Priority<select name="priority"><option>normal</option><option>high</option><option>low</option></select></label>
+      </div>
+      <label>Project<input name="project" maxlength="100" placeholder="Choose or create a project" list="project-options"></label>
+      <datalist id="project-options"></datalist>
+      <details id="repeat-section">
+        <summary>Repeat &amp; reminders</summary>
+        <div class="form-grid">
+          <label>Repeat<select name="repeat"><option>none</option><option>daily</option><option>weekdays</option><option>weekly</option><option>biweekly</option><option>monthly</option><option>yearly</option></select></label>
+          <label>Repeat until<input name="repeatUntil" type="date"></label>
+          <label>Reminder<select name="remind"><option value="">none</option><option value="0">at start time</option><option value="10">10 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label>
+        </div>
+        <small>Alerts appear while Planflow is open. Untimed activities use 09:00.</small>
+      </details>
+      <details id="workflow-section">
+        <summary>Board, tags &amp; checklist</summary>
+        <div class="form-grid">
+          <label>Workflow status<select name="boardStage"><option value="backlog">Backlog</option><option value="todo">To do</option><option value="doing">In progress</option><option value="blocked">Blocked</option></select></label>
+          <label>Tags<input name="tagsText" maxlength="1000" placeholder="Comma separated"></label>
+        </div>
+        <label>Checklist<textarea name="checklistText" rows="3" maxlength="10000" placeholder="One step per line"></textarea></label>
+      </details>
+      <label>Notes<textarea name="notes" rows="2" maxlength="4000"></textarea></label>
+      <p role="alert" id="editor-error"></p>
+      <div class="form-actions"><button type="button" data-dismiss>Cancel</button><button class="primary">Save activity</button></div>
+    </form>
+  </dialog>
+  <dialog id="integration-dialog">
+    <form id="integration-form">
+      <h2>LKNZMZD integrations</h2>
+      <p>Import a version 1 activity transfer from another LKNZMZD application. Imports require confirmation and do not update existing activities.</p>
+      <p><a href="https://workflow.lknzmzd.com" target="_blank" rel="noopener noreferrer">Workflow</a> · <a href="https://career.lknzmzd.com" target="_blank" rel="noopener noreferrer">Career</a> · <a href="https://learnflow.lknzmzd.com" target="_blank" rel="noopener noreferrer">LearnFlow</a> · <a href="https://ownit.lknzmzd.com" target="_blank" rel="noopener noreferrer">OwnIt</a> · <a href="https://notehub.lknzmzd.com" target="_blank" rel="noopener noreferrer">Notehub</a></p>
+      <label>Transfer file<input id="integration-file" type="file" accept=".json,application/json"></label>
+      <label>Transfer JSON<textarea id="integration-text" required maxlength="1000000" rows="8"></textarea></label>
+      <p id="integration-status" role="status"></p>
+      <div class="toolbar">
+      <button type="button" id="integration-close">Close</button>
+      <button class="primary">Import activities</button></div>
+    </form>
+  </dialog>
+  <dialog id="intel-dialog" aria-labelledby="plan-heading">
+    <div class="toolbar">
+      <h2 id="plan-heading" data-icon="spark">Plan my day</h2>
+      <button id="intel-close" class="icon-button" data-icon="close" aria-label="Close planner"></button>
+    </div>
+    <p>Pick a time window and choose which tasks to schedule. Existing times stay fixed.</p>
+    <div class="form-grid">
+      <label>Date<input id="intel-date" type="date"></label>
+      <label>Start<input id="intel-start" type="time" value="09:00"></label>
+      <label>End<input id="intel-end" type="time" value="18:00"></label>
+    </div>
+    <div id="intel-result" role="status"></div>
+    <details>
+      <summary>JARVIS command preview</summary>
+      <label>Command JSON<textarea id="intel-input" rows="4" maxlength="4000"></textarea></label>
+      <button id="intel-command">Preview command</button>
+      <label>Result<textarea id="intel-output" rows="6" readonly></textarea></label>
+    </details>
+    <div class="form-actions">
+      <p id="intel-feedback" role="status"></p>
+      <button id="intel-refresh">Refresh</button>
+      <button id="intel-apply" class="primary" disabled>Apply schedule</button>
+    </div>
+  </dialog>
+  <dialog id="shared-dialog">
+    <h2>Shared calendars</h2>
+    <p>Online only. Private activities are never copied automatically.</p>
+    <p id="shared-status" role="status"></p>
+    <label>New calendar name<input id="shared-name" maxlength="100"></label>
+    <button id="shared-create">Create calendar</button>
+    <label>Calendar<select id="shared-space"></select></label>
+    <button id="shared-refresh">Refresh</button>
+    <div id="shared-events"></div>
+    <section id="shared-write" hidden>
+      <label>Shared event title<input id="shared-title" maxlength="200"></label>
+      <label>Date<input id="shared-date" type="date"></label>
+      <button id="shared-add">Add shared event</button>
+    </section>
+    <section id="shared-owner" hidden>
+      <label>Member email<input id="shared-email" type="email"></label>
+      <label>Role<select id="shared-role"><option>viewer</option><option>editor</option></select></label>
+      <button id="shared-member">Grant or update access</button>
+      <button id="shared-revoke">Revoke access</button>
+    </section>
+    <button id="shared-close">Close</button>
+  </dialog>
+  <script type="module" src="shared.js"></script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="pwa.js"></script>
+</body>
+</html>

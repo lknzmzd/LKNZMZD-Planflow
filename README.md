@@ -1,15 +1,34 @@
 # LKNZMZD Planflow
 
-Local-first personal calendar and task planner. Release v0.2.0: weekly planner, duration-based time blocks, daily planned minutes, overlap warnings and drag-to-day rescheduling. Untimed activities remain visible in their day. Existing backups remain compatible; missing duration defaults to 30 minutes.
+Planflow is a local-first calendar and task planner. The current preview is **v1.9.0-preview.1**.
+
+## Start with My day
+
+- Click a date to review its agenda. Open Calendar to switch between month, week and timeline. On a phone, use the bottom bar for frequent actions and More for the full menu.
+- Press Ctrl+K or ⌘K to find activities by title, notes, date, category, project or tag, or jump to another tool. Use the arrow keys and Enter to select a result.
+- Type `Draft report tomorrow 09:30 45m !high` in Quick add to preview the date, time and priority. The editor supports more options, including repetition, reminders, tags and checklist steps.
+- On an empty day, choose a quick start. Each opens an editable draft. Weekly review includes a three-step checklist and repeats on completion.
+- Choose **Plan my day** to preview times for untimed tasks. Existing timed activities stay fixed. Deselect any suggestions you want to skip, then apply the rest. The proposal is rechecked before saving. Undo reverses the batch until another edit occurs.
+- Start a 25-minute focus session from the agenda. The full Focus timer shares that session and adds project reporting. Active habits appear on today's page.
+- Set an optional local display name under **Settings & data**. This menu also contains activity backups, calendar interchange, sharing, sync and integration controls.
+
+## Automatic goal progress
+
+When creating a goal, enter a whole-number target, choose a project and enable automatic counting. Each completed activity with the exact same project name contributes one, including existing completions and distinct recurring occurrences. Deleting, reopening, reassigning or undoing an activity changes the count. The value is calculated from the current activity list, so an automatic goal backup also needs the corresponding activities to reproduce the count. Existing manual goals, milestones and their progress histories stay unchanged.
 
 ## Deployment
 Connect this repository to Cloudflare Pages, production branch `main`, framework preset None, build command `npm run build`, output directory `dist`. Add `planflow.lknzmzd.com` as a custom domain.
 
 ## Privacy and limitations
-Data stays in this browser's local storage unless you set up and turn on sync (v0.5.0). Export backups regularly. Reminders are in-app only; no background delivery or cross-device synchronization. Shared identity and integrations are future work.
+Personal activities stay in this browser unless you enable sync or explicitly export or share data. Sync covers activities only. Goals, habits, shift rosters and focus sessions each have a separate local backup. Export each regularly. Reminders run while the app is open. The display name, sidebar and theme preferences are local.
+
+The interface uses original SVG art and bundled DM Sans and Fraunces fonts. Their SIL Open Font Licenses are in `public/fonts`. All runtime assets are served locally and included in the offline shell.
 
 ## Development
 Run `npm test` and `npm run build` with Node.js 22 or newer.
+
+## v0.2.0
+Weekly planner, duration-based time blocks, daily planned minutes, overlap warnings and drag-to-day rescheduling. Untimed activities remain visible in their day. Missing duration defaults to 30 minutes.
 
 ## v0.3.0
 Weekday, biweekly and yearly recurrence with optional end date. Calendar interchange supports single-day floating local-time and all-day events; UTC, timezone-specific, recurring ICS and multi-day events are skipped on import. Export includes pending materialized activities only, not recurrence rules. Import merges rather than replaces and detects matching UID or title/date/time.
