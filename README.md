@@ -73,3 +73,6 @@ Day/week hourly timeline, duration-based event blocks, overlap lanes, 15-minute 
 
 ## v1.7.0-preview.1
 Shift roster, editable templates, rotation generator, overnight shifts, unpaid breaks, monthly nominal hours and target variance, configurable rest warnings, separate roster backup, explicit calendar publishing with overnight splitting. Roster is local; published activities use existing sync. Reports attribute full shifts to their starting date and do not adjust for DST, payroll or statutory overtime. Republish after roster edits; generated blocks for that month are replaced.
+
+## v1.8.0-preview.1
+Measurable goals, manual progress tracking, milestones, deadline risk, progress history, linked project completion counts and separate JSON backup. Goals are stored locally, not cloud synced; linked project counts are read-only and do not automatically change numerical goal progress.
